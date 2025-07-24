@@ -2,7 +2,6 @@ import React, { useState, useEffect } from 'react';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { useAuth } from '@/contexts/AuthContext';
-// import { supabase } from '@/integrations/supabase/client';
 import { toast } from 'sonner';
 import { Receipt, DollarSign, TrendingUp, Download, Eye } from 'lucide-react';
 
@@ -36,61 +35,11 @@ const CustomerDashboard = () => {
 
   useEffect(() => {
     if (profile?.role === 'customer') {
-      fetchBills();
+      // fetchBills(); // Removed Supabase fetch
     }
   }, [profile]);
 
-  const fetchBills = async () => {
-    try {
-      setLoading(true);
-      // const { data, error } = await supabase
-      //   .from('bills')
-      //   .select('*')
-      //   .eq('customer_email', profile?.email)
-      //   .order('created_at', { ascending: false });
-
-      // if (error) throw error;
-
-      // setBills(data || []);
-      // calculateStats(data || []);
-      setBills([]); // Comment out all supabase usage in this file
-      setStats({
-        totalBills: 0,
-        totalSpent: 0,
-        monthlySpent: 0,
-        vendorCount: 0
-      });
-    } catch (error) {
-      console.error('Error fetching bills:', error);
-      toast.error('Failed to load bills');
-    } finally {
-      setLoading(false);
-    }
-  };
-
-  const calculateStats = (billsData: Bill[]) => {
-    const totalBills = billsData.length;
-    const totalSpent = billsData.reduce((sum, bill) => sum + (bill.amount || 0), 0);
-    
-    // Calculate monthly spent (current month)
-    const currentMonth = new Date();
-    const firstDay = new Date(currentMonth.getFullYear(), currentMonth.getMonth(), 1);
-    const monthlyBills = billsData.filter(bill => 
-      new Date(bill.purchase_date) >= firstDay
-    );
-    const monthlySpent = monthlyBills.reduce((sum, bill) => sum + (bill.amount || 0), 0);
-    
-    // Count unique vendors
-    const uniqueVendors = new Set(billsData.map(bill => bill.vendor_email));
-    const vendorCount = uniqueVendors.size;
-
-    setStats({
-      totalBills,
-      totalSpent,
-      monthlySpent,
-      vendorCount
-    });
-  };
+  // Removed fetchBills and calculateStats functions that used Supabase
 
   const handleDownload = async (bill: Bill) => {
     try {

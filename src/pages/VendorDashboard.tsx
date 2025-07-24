@@ -4,7 +4,6 @@ import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { useAuth } from '@/contexts/AuthContext';
-// import { supabase } from '@/integrations/supabase/client';
 import { toast } from 'sonner';
 import { useNavigate } from 'react-router-dom';
 import { 
@@ -64,60 +63,16 @@ const VendorDashboard = () => {
 
   const fetchDashboardStats = async () => {
     try {
-      // Get total customers
-      // const { data: customers } = await supabase
-      //   .from('customers')
-      //   .select('id, visit_count')
-      //   .eq('vendor_id', profile?.id);
-
-      // Get monthly visits (current month)
-      const currentMonth = new Date();
-      const firstDay = new Date(currentMonth.getFullYear(), currentMonth.getMonth(), 1);
-      
-      // const { data: monthlyVisits } = await supabase
-      //   .from('customers')
-      //   .select('visit_count')
-      //   .eq('vendor_id', profile?.id)
-      //   .gte('last_visit', firstDay.toISOString());
-
-      // Get repeated customers (visit_count > 1)
-      // const repeatedCustomers = customers?.filter(c => c.visit_count > 1) || [];
-      
-      // Get non-repeated customers (visit_count = 1)
-      // const nonRepeatedCustomers = customers?.filter(c => c.visit_count === 1) || [];
-
-      // Get all bills for revenue calculation
-      // const { data: bills } = await supabase
-      //   .from('bills')
-      //   .select('id, amount, purchase_date')
-      //   .eq('vendor_id', profile?.id);
-
-      // Calculate monthly revenue
-      // const monthlyBills = bills?.filter(bill => 
-      //   new Date(bill.purchase_date) >= firstDay
-      // ) || [];
-      // const monthlyRevenue = monthlyBills.reduce((sum, bill) => sum + (bill.amount || 0), 0);
-      // const totalRevenue = bills?.reduce((sum, bill) => sum + (bill.amount || 0), 0) || 0;
-
-      // Get recent bills
-      // const { data: recentBillsData } = await supabase
-      //   .from('bills')
-      //   .select('id, customer_email, amount, filename, created_at')
-      //   .eq('vendor_id', profile?.id)
-      //   .order('created_at', { ascending: false })
-      //   .limit(5);
-
+      // All Supabase code removed
       setStats({
-        totalCustomers: 0, // customers?.length || 0,
-        monthlyVisits: 0, // monthlyVisits?.reduce((sum, customer) => sum + customer.visit_count, 0) || 0,
+        totalCustomers: 0,
+        monthlyVisits: 0,
         repeatedCustomers: 0,
         nonRepeatedCustomers: 0,
         totalBills: 0,
         monthlyRevenue: 0,
         totalRevenue: 0
       });
-
-      setRecentBills([]); // recentBillsData || []
     } catch (error) {
       console.error('Error fetching dashboard stats:', error);
       toast.error('Failed to load dashboard statistics');
