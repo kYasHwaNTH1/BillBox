@@ -4,7 +4,9 @@ import {
   fetchUserAttributes, 
   signIn, 
   signUp, 
-  signOut, 
+  signOut,
+  signInWithRedirect,
+  fetchAuthSession
 } from 'aws-amplify/auth';
 import { Hub } from 'aws-amplify/utils';
 import '@aws-amplify/ui-react/styles.css';
@@ -27,6 +29,7 @@ interface AuthContextType {
   loading: boolean;
   signUp: (email: string, password: string, userData: { role: 'vendor' | 'customer'; first_name?: string; last_name?: string; company_name?: string }) => Promise<{ error: any }>; // Update return type later
   signIn: (email: string, password: string, expectedRole: 'vendor' | 'customer') => Promise<{ error: any }>;
+  signInWithRedirect: () => Promise<void>;
   signOut: () => Promise<void>;
 }
 
@@ -86,10 +89,10 @@ export const AuthProvider: React.FC<{ children: ReactNode }> = ({ children }) =>
       }
     };
 
-    Hub.listen('auth', hubListener);
+    const unsubscribe = Hub.listen('auth', hubListener);
 
     return () => {
-      Hub.remove('auth', hubListener);
+      unsubscribe();
     };
   }, []);
 
@@ -143,6 +146,14 @@ export const AuthProvider: React.FC<{ children: ReactNode }> = ({ children }) =>
     }
   };
 
+  const handleSignInWithRedirect = async () => {
+    try {
+      await signInWithRedirect();
+    } catch (error) {
+      console.error('Error signing in with redirect:', error);
+    }
+  };
+
   return (
     <AuthContext.Provider value={{
       user,
@@ -151,6 +162,7 @@ export const AuthProvider: React.FC<{ children: ReactNode }> = ({ children }) =>
       loading,
       signUp: handleSignUp,
       signIn: handleSignIn,
+      signInWithRedirect: handleSignInWithRedirect,
       signOut: handleSignOut
     }}>
       {children}

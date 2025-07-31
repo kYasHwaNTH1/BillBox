@@ -11,6 +11,9 @@ import VendorDashboard from "./pages/VendorDashboard";
 import CustomerDashboard from "./pages/CustomerDashboard";
 import ProtectedRoute from "./components/ProtectedRoute";
 import NotFound from "./pages/NotFound";
+import CallbackPage from "./pages/Callback";
+import LogoutPage from "./pages/Logout";
+import VendorRegistration from "./pages/VendorRegistration";
 
 const queryClient = new QueryClient();
 
@@ -25,6 +28,8 @@ const App = () => (
             <Routes>
               <Route path="/" element={<Index />} />
               <Route path="/auth" element={<AuthPage />} />
+              <Route path="/callback" element={<CallbackPage />} />
+              <Route path="/logout" element={<LogoutPage />} />
               <Route 
                 path="/vendor-dashboard" 
                 element={
@@ -38,6 +43,14 @@ const App = () => (
                 element={
                   <ProtectedRoute requiredRole="customer">
                     <CustomerDashboard />
+                  </ProtectedRoute>
+                } 
+              />
+              <Route 
+                path="/vendor/registration" 
+                element={
+                  <ProtectedRoute requiredRole="vendor">
+                    <VendorRegistration />
                   </ProtectedRoute>
                 } 
               />

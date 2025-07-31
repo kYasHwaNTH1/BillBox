@@ -35,11 +35,11 @@ const CustomerDashboard = () => {
 
   useEffect(() => {
     if (profile?.role === 'customer') {
-      // fetchBills(); // Removed Supabase fetch
+      // TODO: Implement bills fetching from your backend
     }
   }, [profile]);
 
-  // Removed fetchBills and calculateStats functions that used Supabase
+  // TODO: Implement fetchBills and calculateStats functions
 
   const handleDownload = async (bill: Bill) => {
     try {

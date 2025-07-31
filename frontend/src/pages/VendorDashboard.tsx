@@ -63,7 +63,7 @@ const VendorDashboard = () => {
 
   const fetchDashboardStats = async () => {
     try {
-      // All Supabase code removed
+      // TODO: Implement data fetching from your backend
       setStats({
         totalCustomers: 0,
         monthlyVisits: 0,
