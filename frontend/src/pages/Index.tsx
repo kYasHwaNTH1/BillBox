@@ -13,12 +13,12 @@ import Solutions from '@/components/Solutions';
 import ContactSection from '@/components/ContactSection';
 import CTA from '@/components/CTA';
 import Footer from '@/components/Footer';
-import { useUserType } from '@/contexts/UserTypeContext';
+import { useAuth } from '@/contexts/AuthContext';
 
 const Index = () => {
-  const { userType } = useUserType();
+  const { role } = useAuth();
 
-  if (userType === 'customer') {
+  if (role === 'customer') {
     return (
       <div className="min-h-screen">
         <CustomerNavbar />
@@ -35,7 +35,7 @@ const Index = () => {
   // Vendor content (existing)
   return (
     <div className="min-h-screen">
-      <ModernNavbar />
+     <ModernNavbar />
       <InteractiveHero />
       <PowerfulConnectionsSection />
       <ProblemSection />

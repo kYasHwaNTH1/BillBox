@@ -1,35 +1,32 @@
 import { Toaster } from "@/components/ui/toaster";
 import { Toaster as Sonner } from "@/components/ui/sonner";
 import { TooltipProvider } from "@/components/ui/tooltip";
-import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
+//import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { BrowserRouter, Routes, Route } from "react-router-dom";
-import { UserTypeProvider } from "@/contexts/UserTypeContext";
 import { AuthProvider } from "@/contexts/AuthContext";
 import Index from "./pages/Index";
-import AuthPage from "./pages/Auth";
 import VendorDashboard from "./pages/VendorDashboard";
 import CustomerDashboard from "./pages/CustomerDashboard";
 import ProtectedRoute from "./components/ProtectedRoute";
 import NotFound from "./pages/NotFound";
-import CallbackPage from "./pages/Callback";
 import LogoutPage from "./pages/Logout";
 import VendorRegistration from "./pages/VendorRegistration";
+import Signup from "./pages/Signup";
+import Login from "./pages/Login";
 
-const queryClient = new QueryClient();
+//const queryClient = new QueryClient();
 
 const App = () => (
-  <QueryClientProvider client={queryClient}>
-    <AuthProvider>
-      <UserTypeProvider>
+ // <QueryClientProvider client={queryClient}>
+   <AuthProvider>
         <TooltipProvider>
           <Toaster />
           <Sonner />
           <BrowserRouter>
             <Routes>
               <Route path="/" element={<Index />} />
-              <Route path="/auth" element={<AuthPage />} />
-              <Route path="/callback" element={<CallbackPage />} />
-              <Route path="/logout" element={<LogoutPage />} />
+              <Route path="/signup" element={<Signup />} />
+              <Route path="/login" element={<Login />} />
               <Route 
                 path="/vendor-dashboard" 
                 element={
@@ -59,9 +56,8 @@ const App = () => (
             </Routes>
           </BrowserRouter>
         </TooltipProvider>
-      </UserTypeProvider>
-    </AuthProvider>
-  </QueryClientProvider>
+     </AuthProvider>
+ // </QueryClientProvider>
 );
 
 export default App;

@@ -1,13 +1,13 @@
 import { Button } from '@/components/ui/button';
 import { useEffect, useState } from 'react';
-import { useUserType } from '@/contexts/UserTypeContext';
 import { vendorContent, customerContent } from '@/data/content';
+import { useAuth } from '@/contexts/AuthContext';
 
 const InteractiveHero = () => {
   const [isVisible, setIsVisible] = useState(false);
-  const { userType } = useUserType();
+  const { role } = useAuth();
   
-  const content = userType === 'vendor' ? vendorContent : customerContent;
+  const content = role === 'vendor' ? vendorContent : customerContent;
 
   useEffect(() => {
     setIsVisible(true);

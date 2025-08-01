@@ -41,7 +41,7 @@ interface RecentBill {
 }
 
 const VendorDashboard = () => {
-  const { user, profile, signOut } = useAuth();
+  const { role, token,username,setRole,setToken } = useAuth();
   const navigate = useNavigate();
   const [activeSection, setActiveSection] = useState('dashboard');
   const [stats, setStats] = useState<DashboardStats>({
@@ -56,10 +56,10 @@ const VendorDashboard = () => {
   const [recentBills, setRecentBills] = useState<RecentBill[]>([]);
 
   useEffect(() => {
-    if (profile?.role === 'vendor') {
+    if (role === 'vendor') {
       fetchDashboardStats();
     }
-  }, [profile]);
+  }, []);
 
   const fetchDashboardStats = async () => {
     try {
@@ -81,7 +81,8 @@ const VendorDashboard = () => {
 
   const handleLogout = async () => {
     try {
-      await signOut();
+     setRole("")
+     setToken(null)
       navigate('/');
     } catch (error) {
       console.error('Logout error:', error);
@@ -96,7 +97,7 @@ const VendorDashboard = () => {
     }).format(amount);
   };
 
-  if (profile?.role !== 'vendor') {
+  if (role !== 'vendor') {
     return (
       <div className="min-h-screen flex items-center justify-center">
         <p>Access denied. This dashboard is for vendors only.</p>
@@ -114,7 +115,7 @@ const VendorDashboard = () => {
     <div className="space-y-6">
       {/* Welcome Section */}
       <div>
-        <h1 className="text-3xl font-bold">Good morning, {profile.first_name || profile.company_name || 'Vendor'}!</h1>
+        <h1 className="text-3xl font-bold">Good morning, {username ||'Vendor'}!</h1>
         <p className="text-muted-foreground">Here's what's happening with your business today.</p>
       </div>
 
@@ -397,7 +398,7 @@ const VendorDashboard = () => {
         <div className="p-6 border-b">
           <h2 className="text-lg font-semibold">Vendor Portal</h2>
           <p className="text-sm text-muted-foreground">
-            {profile?.company_name || profile?.first_name || 'Welcome'}
+            {username || 'Welcome'}
           </p>
         </div>
         

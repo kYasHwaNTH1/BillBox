@@ -1,9 +1,9 @@
 import { Button } from '@/components/ui/button';
-import { useUserType } from '@/contexts/UserTypeContext';
+import { useAuth } from '@/contexts/AuthContext';
 import { useNavigate } from 'react-router-dom';
 
 const CustomerNavbar = () => {
-  const { userType, setUserType } = useUserType();
+  const { role, setRole } = useAuth();
   const navigate = useNavigate();
 
   return (
@@ -19,17 +19,17 @@ const CustomerNavbar = () => {
             {/* User Type Toggle */}
             <div className="flex items-center bg-muted rounded-lg p-1">
               <Button
-                variant={userType === 'vendor' ? 'default' : 'ghost'}
+                variant={role === 'vendor' ? 'default' : 'ghost'}
                 size="sm"
-                onClick={() => setUserType('vendor')}
+                onClick={() => setRole('vendor')}
                 className="text-xs px-4 py-1.5 h-8"
               >
                 Vendors
               </Button>
               <Button
-                variant={userType === 'customer' ? 'default' : 'ghost'}
+                variant={role === 'customer' ? 'default' : 'ghost'}
                 size="sm"
-                onClick={() => setUserType('customer')}
+                onClick={() => setRole('customer')}
                 className="text-xs px-4 py-1.5 h-8"
               >
                 Customers
@@ -52,10 +52,10 @@ const CustomerNavbar = () => {
 
           {/* Customer Auth Buttons */}
           <div className="hidden md:flex items-center space-x-3">
-            <Button variant="ghost" size="sm" onClick={() => navigate('/auth')} className="font-medium">
+            <Button variant="ghost" size="sm" onClick={() => navigate('/login')} className="font-medium">
               Login
             </Button>
-            <Button variant="ghost" size="sm" onClick={() => navigate('/auth')} className="font-medium">
+            <Button variant="ghost" size="sm" onClick={() => navigate('/signup')} className="font-medium">
               Sign Up
             </Button>
             <Button size="sm" className="font-medium" onClick={() => window.open('https://play.google.com/store', '_blank')}>

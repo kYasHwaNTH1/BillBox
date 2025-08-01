@@ -4,6 +4,7 @@ import { Button } from '@/components/ui/button';
 import { useAuth } from '@/contexts/AuthContext';
 import { toast } from 'sonner';
 import { Receipt, DollarSign, TrendingUp, Download, Eye } from 'lucide-react';
+import { useNavigate } from 'react-router-dom';
 
 interface Bill {
   id: string;
@@ -23,7 +24,8 @@ interface CustomerStats {
 }
 
 const CustomerDashboard = () => {
-  const { user, profile } = useAuth();
+  const navigate = useNavigate()
+  const { role, username,token } = useAuth();
   const [bills, setBills] = useState<Bill[]>([]);
   const [stats, setStats] = useState<CustomerStats>({
     totalBills: 0,
@@ -31,13 +33,19 @@ const CustomerDashboard = () => {
     monthlySpent: 0,
     vendorCount: 0
   });
+
+  if(!token){
+    navigate('/login')
+    return;
+  }
+
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
-    if (profile?.role === 'customer') {
+    if (role === 'customer') {
       // TODO: Implement bills fetching from your backend
     }
-  }, [profile]);
+  }, [role]);
 
   // TODO: Implement fetchBills and calculateStats functions
 
@@ -67,7 +75,7 @@ const CustomerDashboard = () => {
     });
   };
 
-  if (profile?.role !== 'customer') {
+  if (role !== 'customer') {
     return (
       <div className="min-h-screen flex items-center justify-center">
         <p>Access denied. This dashboard is for customers only.</p>
@@ -81,7 +89,7 @@ const CustomerDashboard = () => {
         <div className="flex items-center justify-between">
           <div>
             <h1 className="text-3xl font-bold">Customer Dashboard</h1>
-            <p className="text-muted-foreground">Welcome back, {profile.first_name || profile.email}</p>
+            <p className="text-muted-foreground">Welcome back, {username}</p>
             <p className="text-sm text-muted-foreground mt-2">Customer content will be available soon.</p>
           </div>
         </div>

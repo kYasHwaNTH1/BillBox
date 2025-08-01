@@ -1,10 +1,10 @@
 import { Mail, Phone, MapPin } from 'lucide-react';
-import { useUserType } from '@/contexts/UserTypeContext';
 import { vendorContent, customerContent } from '@/data/content';
+import { useAuth } from '@/contexts/AuthContext';
 
 const ContactSection = () => {
-  const { userType } = useUserType();
-  const content = userType === 'vendor' ? vendorContent : customerContent;
+  const {  role } = useAuth();
+  const content = role === 'vendor' ? vendorContent : customerContent;
 
   return (
     <section id="contact" className="py-16 bg-background">

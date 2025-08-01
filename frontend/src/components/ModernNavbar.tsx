@@ -1,25 +1,26 @@
 import { useState } from 'react';
 import { Button } from '@/components/ui/button';
 import { ChevronDown, LogOut } from 'lucide-react';
-import { useUserType } from '@/contexts/UserTypeContext';
 import { useAuth } from '@/contexts/AuthContext';
 import { vendorContent, customerContent } from '@/data/content';
 import { useNavigate } from 'react-router-dom';
 
 const AuthButtons = () => {
-  const { user, profile, signOut } = useAuth();
+  const { role, setRole, token,setToken } = useAuth();
   const navigate = useNavigate();
 
   const handleSignOut = async () => {
-    await signOut();
+   setRole("");
+   setToken(null)
     navigate('/');
   };
 
-  if (user && profile) {
+  if (role && token) {
     return (
       <div className="hidden md:flex items-center space-x-3">
         <span className="text-sm text-muted-foreground">
-          Welcome, {profile.first_name || profile.email}
+          Welcome, User
+          {/* {email or username should be visibel} */}
         </span>
         <Button variant="ghost" size="sm" onClick={handleSignOut} className="font-medium">
           <LogOut className="w-4 h-4 mr-2" />
@@ -31,10 +32,10 @@ const AuthButtons = () => {
 
   return (
     <div className="hidden md:flex items-center space-x-3">
-      <Button variant="ghost" size="sm" onClick={() => navigate('/auth')} className="font-medium">
+      <Button variant="ghost" size="sm" onClick={() => navigate('/login')} className="font-medium">
         Log in
       </Button>
-      <Button size="sm" onClick={() => navigate('/auth')} className="font-medium">
+      <Button size="sm" onClick={() => navigate('/signup')} className="font-medium">
         Sign up
       </Button>
     </div>
@@ -43,9 +44,9 @@ const AuthButtons = () => {
 
 const ModernNavbar = () => {
   const [activeDropdown, setActiveDropdown] = useState<string | null>(null);
-  const { userType, setUserType } = useUserType();
+  const { role, setRole } = useAuth();
   
-  const content = userType === 'vendor' ? vendorContent : customerContent;
+  const content = role === 'vendor' ? vendorContent : customerContent;
   const features = content.features;
   const solutions = content.solutions;
 
@@ -62,17 +63,17 @@ const ModernNavbar = () => {
             {/* User Type Toggle */}
             <div className="flex items-center bg-muted rounded-lg p-1">
               <Button
-                variant={userType === 'vendor' ? 'default' : 'ghost'}
+                variant={role === 'vendor' ? 'default' : 'ghost'}
                 size="sm"
-                onClick={() => setUserType('vendor')}
+                onClick={() => setRole('vendor')}
                 className="text-xs px-4 py-1.5 h-8"
               >
                 Vendors
               </Button>
               <Button
-                variant={userType === 'customer' ? 'default' : 'ghost'}
+                variant={role === 'customer' ? 'default' : 'ghost'}
                 size="sm"
-                onClick={() => setUserType('customer')}
+                onClick={() => setRole('customer')}
                 className="text-xs px-4 py-1.5 h-8"
               >
                 Customers

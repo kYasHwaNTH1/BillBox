@@ -54,12 +54,12 @@ const storeTypes = [
 
 const VendorRegistration = () => {
   const navigate = useNavigate();
-  const { user } = useAuth();
+  const { role,username,token } = useAuth();
   const [loading, setLoading] = useState(false);
   const [formData, setFormData] = useState<FormData>({
     fullName: '',
     phone: '',
-    email: user?.email || '',
+    email:  '',
     businessType: '',
     gstin: '',
     storeName: '',
@@ -78,29 +78,31 @@ const VendorRegistration = () => {
 
   const checkRegistrationStatus = async () => {
     try {
-      const token = localStorage.getItem('access_token');
       if (!token) {
-        navigate('/auth');
+        navigate('/login');
         return;
       }
-
-      const response = await fetch('http://localhost:5000/api/vendor/profile', {
+  
+      const response = await fetch('http://localhost:5050/api/vendor/isregistered', {
         headers: {
           'Authorization': `Bearer ${token}`
         }
       });
-
+  
       if (response.ok) {
         const data = await response.json();
         if (data.registered) {
-          // User is already registered, redirect to dashboard
-          navigate('/vendor/dashboard');
+          navigate('/vendor-dashboard');
+          return;
         }
       }
+      navigate('/vendor/registration')
+
     } catch (error) {
       console.error('Error checking registration status:', error);
     }
   };
+  
 
   const validateForm = (): boolean => {
     const newErrors: FormErrors = {};
@@ -163,13 +165,12 @@ const VendorRegistration = () => {
     setLoading(true);
 
     try {
-      const token = localStorage.getItem('access_token');
       if (!token) {
-        navigate('/auth');
+        navigate('/login');
         return;
       }
 
-      const response = await fetch('http://localhost:5000/api/vendor/register', {
+      const response = await fetch('http://localhost:5050/api/vendor/register', {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
@@ -180,7 +181,7 @@ const VendorRegistration = () => {
 
       if (response.ok) {
         toast.success('Registration successful!');
-        navigate('/vendor/dashboard');
+        navigate('/vendor-dashboard');
       } else {
         const errorData = await response.json();
         toast.error(errorData.error || 'Registration failed');
@@ -201,7 +202,7 @@ const VendorRegistration = () => {
     }
   };
 
-  if (!user) {
+  if (!token) {
     return (
       <div className="min-h-screen flex items-center justify-center">
         <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-primary"></div>
@@ -263,7 +264,6 @@ const VendorRegistration = () => {
                   <Input
                     id="email"
                     value={formData.email}
-                    disabled
                     className="bg-muted"
                   />
                   <p className="text-xs text-muted-foreground">

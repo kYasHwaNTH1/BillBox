@@ -1,14 +1,14 @@
 import { Button } from '@/components/ui/button';
 import { useEffect, useState } from 'react';
 import { removeBackground, loadImage } from '@/utils/backgroundRemoval';
-import { useUserType } from '@/contexts/UserTypeContext';
 import { vendorContent, customerContent } from '@/data/content';
+import { useAuth } from '@/contexts/AuthContext';
 
 const PowerfulConnectionsSection = () => {
   const [processedImageUrl, setProcessedImageUrl] = useState<string>('');
-  const { userType } = useUserType();
+  const { role } = useAuth();
 
-  const content = userType === 'vendor' ? vendorContent : customerContent;
+  const content = role === 'vendor' ? vendorContent : customerContent;
 
   useEffect(() => {
     const processImage = async () => {
